@@ -65,8 +65,19 @@
 
   <main id="top" class="mx-auto max-w-[1360px] px-5 py-10 sm:px-8 sm:py-14 space-y-20">
 
-    <!-- SET 01 (TOP): 3D ISOMETRIC ANIMATIONS — PLAYFUL, GREEN, BLUE -->
-    <section id="set-isometric" class="space-y-14">
+    <!-- FEATURED HERO (LATEST): NEW YEAR 2027 DEVICE -->
+    <section id="featured-hero" class="space-y-3"></section>
+
+    <!-- NEW PROJECT: ORBITPAY PROJECT (MIXED ANIMATION + STILLS) -->
+    <section id="set-orbitpay" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Orbitpay Project</h2>
+      </div>
+      <div id="grid-orbitpay" class="space-y-4"></div>
+    </section>
+
+    <!-- SET 01: 3D ISOMETRIC ANIMATIONS — PLAYFUL, GREEN, BLUE -->
+    <section id="set-isometric" class="border-t nv-border pt-14 space-y-14">
       <div class="border-b nv-border pb-3">
         <h1 class="text-xl sm:text-2xl font-medium tracking-tight">3D Isometric Animations</h1>
       </div>
@@ -90,12 +101,28 @@
       </div>
     </section>
 
-    <!-- SET 02 (BOTTOM): WINCLEX -->
+    <!-- SET 02: WINCLEX -->
     <section id="set-winclex" class="border-t nv-border pt-14 space-y-6">
       <div class="border-b nv-border pb-3">
         <h2 class="text-xl sm:text-2xl font-medium tracking-tight">WINCLEX — Company Animations</h2>
       </div>
       <div id="grid-winclex" class="space-y-4"></div>
+    </section>
+
+    <!-- SET 03: EARLY ANIMATION WORKS -->
+    <section id="set-archive" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Early Works: Animations</h2>
+      </div>
+      <div id="grid-archive" class="space-y-4"></div>
+    </section>
+
+    <!-- SET 04 (BOTTOM): SELECTED STILL RENDERS -->
+    <section id="set-stills" class="hidden border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Early Works: Still Renders</h2>
+      </div>
+      <div id="grid-stills" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
     </section>
 
   </main>
@@ -108,11 +135,29 @@
     </div>
   </footer>
 
+  <!-- Minimal Image Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 sm:p-8 cursor-zoom-out" onclick="closeLightbox()">
+    <button type="button" class="absolute right-5 top-5 text-xs text-white/80 hover:text-white underline underline-offset-4" onclick="closeLightbox()">Close</button>
+    <div class="max-h-full max-w-6xl space-y-2 text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[84vh] max-w-full rounded-lg object-contain mx-auto" />
+      <p id="lightbox-caption" class="text-xs text-white/80"></p>
+    </div>
+  </div>
+
   <script>
+    const PATH_ROOT = "videos/MIXAR PORTFOLIO";
     const PATH_PLAYFUL = "videos/MIXAR PORTFOLIO/Set 2 (3D Isometric Animations - Playful Dribbble)/Colorful Isometric";
     const PATH_GREEN = "videos/MIXAR PORTFOLIO/Set 2 (3D Isometric Animations - Playful Dribbble)/Green Isometric";
     const PATH_BLUE = "videos/MIXAR PORTFOLIO/Set 2 (3D Isometric Animations - Playful Dribbble)/Blue Isometric";
     const PATH_WINCLEX = "videos/MIXAR PORTFOLIO/Set 1 (Company Animations - WINCLEX)";
+    const PATH_ARCHIVE = "videos/MIXAR PORTFOLIO/Archive";
+    const PATH_ORBITPAY = "videos/MIXAR PORTFOLIO/Orbitpay Project";
+
+    const FEATURED_HERO = {
+      folder: PATH_ROOT,
+      title: "New Year 2027 Device",
+      file: "New Year 2027 Device.mp4"
+    };
 
     const COLLECTIONS = {
       playful: {
@@ -182,6 +227,36 @@
           { title: "Entertainment", file: "ENTERTAINMENT (Background).mp4" },
           { title: "Mobile Clean", file: "MOBILE CLEAN (Background).mp4" }
         ]
+      },
+      orbitpay: {
+        folder: PATH_ORBITPAY,
+        hero: {
+          title: "Orbitpay Hero Animation",
+          file: "Orbitpay Project Hero Animation.mp4",
+          type: "video"
+        },
+        items: [
+          { title: "Orbitpay 1 Animation", file: "Orbitpay 1 Animation.mp4", type: "video" },
+          { title: "Orbitpay 2", file: "Orbitpay 2.png", type: "image" },
+          { title: "Orbitpay 3", file: "Orbitpay 3.png", type: "image" },
+          { title: "Orbitpay 4", file: "Orbitpay 4.png", type: "image" },
+          { title: "Orbitpay 5", file: "Orbitpay 5.png", type: "image" },
+          { title: "Orbitpay 6", file: "Orbitpay 6.png", type: "image" },
+          { title: "Orbitpay 7", file: "Orbitpay 7.png", type: "image" }
+        ]
+      },
+      archive: {
+        folder: PATH_ARCHIVE,
+        items: [
+          { title: "Deathrock Landing Page 3D Animation", file: "Deathrock Landing Page 3D Animation.mp4" },
+          { title: "Limitless Landing Page 3D Animation V2", file: "Limitless Landing Page 3D Animation V2.mp4" },
+          { title: "Limitless Landing Page 3D Animation", file: "Limitless Landing Page 3D Animation.mp4" },
+          { title: "Pixie Landing Page 3D Animation", file: "Pixie Landing Page 3D Animation.mp4" },
+          { title: "SkyBlade Landing Page Animation", file: "SkyBlade Landing Page Animation.mp4" },
+          { title: "Tirnu Animation", file: "Tirnu Animation.mp4" },
+          { title: "Watermelon Palestine Animation", file: "Watermelon Palestine Animation.mp4" },
+          { title: "Candleia Animation", file: "Candleia Animation.mp4" }
+        ]
       }
     };
 
@@ -198,7 +273,7 @@
       return fullPath.split("/").map(part => encodeURIComponent(part)).join("/");
     }
 
-    function videoSlot(folder, file, title) {
+    function videoSlot(folder, file, title, fitClass = "object-cover") {
       const encoded = encodeRepoPath(folder, file);
       const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
       const relUrl = `./${encoded}`;
@@ -210,7 +285,7 @@
             data-src-primary="${escapeHtml(lfsUrl)}"
             data-src-secondary="${escapeHtml(relUrl)}"
             data-src-tertiary="${escapeHtml(rawUrl)}"
-            class="lazy-video block h-full w-full object-cover"
+            class="lazy-video block h-full w-full ${fitClass}"
             muted
             loop
             playsinline
@@ -259,29 +334,72 @@
       updateBadgeState(card, video);
     }
 
+    function renderFeaturedHero() {
+      const container = document.getElementById("featured-hero");
+      if (!container) return;
+      container.innerHTML = `
+        <div class="mx-auto max-w-5xl space-y-2.5">
+          <div class="overflow-hidden rounded-2xl border nv-border nv-surface w-full aspect-[16/9]">
+            ${videoSlot(FEATURED_HERO.folder, FEATURED_HERO.file, FEATURED_HERO.title, "object-contain")}
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium">${escapeHtml(FEATURED_HERO.title)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function imageSlot(folder, file, title, fitClass = "object-contain") {
+      const encoded = encodeRepoPath(folder, file);
+      const relUrl = `./${encoded}`;
+      const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+      return `
+        <div class="relative h-full w-full overflow-hidden cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(title)}')">
+          <img
+            src="${escapeHtml(relUrl)}"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(lfsUrl)}';}"
+            alt="${escapeHtml(title)}"
+            loading="lazy"
+            class="h-full w-full ${fitClass} transition-transform duration-300 hover:scale-[1.02]"
+          />
+        </div>
+      `;
+    }
+
+    function mediaSlot(folder, item, fitClass) {
+      const isImage = item.type === "image" || /\.(png|jpe?g|webp|gif)$/i.test(item.file || "");
+      return isImage
+        ? imageSlot(item.folder || folder, item.file, item.title, fitClass)
+        : videoSlot(item.folder || folder, item.file, item.title, fitClass);
+    }
+
     function renderCollection(containerId, data) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
       const isWinclex = containerId === "grid-winclex";
-      const aspectClass = isWinclex ? "aspect-[16/9]" : "aspect-[4/3]";
-      const heroHtml = `
+      const isArchive = containerId === "grid-archive";
+      const isOrbitpay = containerId === "grid-orbitpay";
+      const aspectClass = (isWinclex || isArchive || isOrbitpay) ? "aspect-[16/9]" : "aspect-[4/3]";
+      const fitClass = (isArchive || isOrbitpay) ? "object-contain" : "object-cover";
+
+      const heroHtml = data.hero ? `
         <div class="space-y-2 max-w-4xl mx-auto">
           <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full ${aspectClass}">
-            ${videoSlot(data.folder, data.hero.file, data.hero.title)}
+            ${mediaSlot(data.folder, data.hero, fitClass)}
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="font-medium">${escapeHtml(data.hero.title)}</span>
           </div>
         </div>
-      `;
+      ` : "";
 
       const smallGridHtml = `
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           ${data.items.map(item => `
             <div class="space-y-1.5">
               <div class="overflow-hidden rounded-lg border nv-border nv-surface ${aspectClass}">
-                ${videoSlot(data.folder, item.file, item.title)}
+                ${mediaSlot(data.folder, item, fitClass)}
               </div>
               <div class="flex items-center justify-between text-[11px]">
                 <span class="truncate font-medium">${escapeHtml(item.title)}</span>
@@ -365,10 +483,84 @@
       try { localStorage.setItem("rizva_lights_off", lightsOff ? "1" : "0"); } catch (e) {}
     });
 
+    const PATH_STILLS = "stills";
+    const STILL_RENDERS = [
+      // Add still render items here: { title: "Render Name", file: "filename.png" }
+    ];
+
+    function renderStills() {
+      const section = document.getElementById("set-stills");
+      const container = document.getElementById("grid-stills");
+      if (!section || !container) return;
+      if (!STILL_RENDERS.length) {
+        section.classList.add("hidden");
+        return;
+      }
+      section.classList.remove("hidden");
+      container.innerHTML = STILL_RENDERS.map(item => {
+        const folder = item.folder || PATH_STILLS;
+        const encoded = encodeRepoPath(folder, item.file);
+        const relUrl = `./${encoded}`;
+        const rawUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+        return `
+          <div class="space-y-1.5">
+            <div class="overflow-hidden rounded-lg border nv-border nv-surface aspect-[4/3] cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(rawUrl)}', '${escapeHtml(item.title)}')">
+              <img
+                src="${escapeHtml(relUrl)}"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(rawUrl)}';}"
+                alt="${escapeHtml(item.title)}"
+                loading="lazy"
+                class="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.02]"
+              />
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="truncate font-medium">${escapeHtml(item.title)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openLightbox(primaryUrl, fallbackUrl, title) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      if (!lb || !img) return;
+      img.dataset.fb = "";
+      img.onerror = () => {
+        if (!img.dataset.fb && fallbackUrl) {
+          img.dataset.fb = "1";
+          img.src = fallbackUrl;
+        }
+      };
+      img.src = primaryUrl;
+      img.alt = title || "";
+      if (cap) cap.textContent = title || "";
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      if (!lb) return;
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+      if (img) img.src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    renderFeaturedHero();
+    renderCollection("grid-orbitpay", COLLECTIONS.orbitpay);
     renderCollection("grid-playful", COLLECTIONS.playful);
     renderCollection("grid-green", COLLECTIONS.green);
     renderCollection("grid-blue", COLLECTIONS.blue);
     renderCollection("grid-winclex", COLLECTIONS.winclex);
+    renderCollection("grid-archive", COLLECTIONS.archive);
+    renderStills();
     initVideos();
   </script>
 </body>
