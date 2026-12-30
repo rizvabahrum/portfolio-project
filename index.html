@@ -109,6 +109,22 @@
       <div id="grid-winclex" class="space-y-4"></div>
     </section>
 
+    <!-- STILL PROJECT: YESWEHACK ILLUSTRATIONS -->
+    <section id="set-yeswehack" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">YesWeHack Illustrations Project</h2>
+      </div>
+      <div id="grid-yeswehack" class="space-y-6"></div>
+    </section>
+
+    <!-- STILL PROJECT: FINANCE ILLUSTRATIONS -->
+    <section id="set-finance" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Finance Illustrations Project</h2>
+      </div>
+      <div id="grid-finance" class="space-y-6"></div>
+    </section>
+
     <!-- SET 03: EARLY ANIMATION WORKS -->
     <section id="set-archive" class="border-t nv-border pt-14 space-y-6">
       <div class="border-b nv-border pb-3">
@@ -152,6 +168,8 @@
     const PATH_WINCLEX = "videos/MIXAR PORTFOLIO/Set 1 (Company Animations - WINCLEX)";
     const PATH_ARCHIVE = "videos/MIXAR PORTFOLIO/Archive";
     const PATH_ORBITPAY = "videos/MIXAR PORTFOLIO/Orbitpay Project";
+    const PATH_YESWEHACK = "videos/MIXAR PORTFOLIO/YesWeHack Illustrations Project";
+    const PATH_FINANCE = "videos/MIXAR PORTFOLIO/Finance Illustrations Project";
 
     const FEATURED_HERO = {
       folder: PATH_ROOT,
@@ -243,6 +261,25 @@
           { title: "Orbitpay 5", file: "Orbitpay 5.png", type: "image" },
           { title: "Orbitpay 6", file: "Orbitpay 6.png", type: "image" },
           { title: "Orbitpay 7", file: "Orbitpay 7.png", type: "image" }
+        ]
+      },
+      yeswehack: {
+        folder: PATH_YESWEHACK,
+        hero: { title: "YesWeHack Hero Render 1", file: "YesWeHack Hero Render 1.png", type: "image" },
+        items: [
+          { title: "YesWeHack Render 2", file: "YesWeHack Render 2.png", type: "image" },
+          { title: "YesWeHack Render 3", file: "YesWeHack Render 3.png", type: "image" },
+          { title: "YesWeHack Render 4", file: "YesWeHack Render 4.png", type: "image" },
+          { title: "YesWeHack Render 5", file: "YesWeHack Render 5.png", type: "image" }
+        ]
+      },
+      finance: {
+        folder: PATH_FINANCE,
+        items: [
+          { title: "Finance Illustration 1", file: "Finance Illustration 1.png", type: "image" },
+          { title: "Finance Illustration 2", file: "Finance Illustration 2.png", type: "image" },
+          { title: "Finance Illustration 3", file: "Finance Illustration 3.png", type: "image" },
+          { title: "Finance Illustration 4", file: "Finance Illustration 4.png", type: "image" }
         ]
       },
       archive: {
@@ -607,7 +644,64 @@
     renderCollection("grid-playful", COLLECTIONS.playful);
     renderCollection("grid-green", COLLECTIONS.green);
     renderCollection("grid-blue", COLLECTIONS.blue);
+    function renderStillProject(containerId, data, colsClass) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const heroHtml = data.hero ? (() => {
+        const encoded = encodeRepoPath(data.hero.folder || data.folder, data.hero.file);
+        const relUrl = `./${encoded}`;
+        const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
+        return `
+          <div class="mx-auto max-w-4xl space-y-2">
+            <div class="overflow-hidden rounded-xl border nv-border nv-surface cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(data.hero.title)}')">
+              <img
+                src="${escapeHtml(relUrl)}"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(lfsUrl)}';}"
+                alt="${escapeHtml(data.hero.title)}"
+                loading="lazy"
+                class="block w-full h-auto mx-auto transition-transform duration-300 hover:scale-[1.015]"
+              />
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${escapeHtml(data.hero.title)}</span>
+            </div>
+          </div>
+        `;
+      })() : "";
+
+      const gridHtml = `
+        <div class="grid grid-cols-1 gap-4 ${colsClass} items-start">
+          ${data.items.map(item => {
+            const encoded = encodeRepoPath(item.folder || data.folder, item.file);
+            const relUrl = `./${encoded}`;
+            const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
+            return `
+              <div class="space-y-1.5">
+                <div class="overflow-hidden rounded-lg border nv-border nv-surface cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(item.title)}')">
+                  <img
+                    src="${escapeHtml(relUrl)}"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(lfsUrl)}';}"
+                    alt="${escapeHtml(item.title)}"
+                    loading="lazy"
+                    class="block w-full h-auto mx-auto transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="truncate font-medium">${escapeHtml(item.title)}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      container.innerHTML = heroHtml + gridHtml;
+    }
+
     renderCollection("grid-winclex", COLLECTIONS.winclex);
+    renderStillProject("grid-yeswehack", COLLECTIONS.yeswehack, "sm:grid-cols-2 lg:grid-cols-4");
+    renderStillProject("grid-finance", COLLECTIONS.finance, "sm:grid-cols-2");
     renderCollection("grid-archive", COLLECTIONS.archive);
     renderStills();
     initVideos();
