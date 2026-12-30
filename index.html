@@ -98,6 +98,7 @@
       <div class="space-y-4 pt-4">
         <h2 class="text-sm font-medium nv-muted">Blue</h2>
         <div id="grid-blue" class="space-y-4"></div>
+        <div id="grid-blue-stills" class="pt-2"></div>
       </div>
     </section>
 
@@ -123,6 +124,45 @@
         <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Finance Illustrations Project</h2>
       </div>
       <div id="grid-finance" class="space-y-6"></div>
+    </section>
+
+    <!-- STILL PROJECT: DEVICE RENDERS -->
+    <section id="set-devices" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Device Renders</h2>
+      </div>
+      <div id="grid-devices" class="space-y-6"></div>
+    </section>
+
+    <!-- STILL PROJECT: MOCKUPS -->
+    <section id="set-mockups" class="border-t nv-border pt-14 space-y-12">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Mockups</h2>
+      </div>
+      <div class="space-y-4">
+        <h3 class="text-sm font-medium nv-muted">Dark</h3>
+        <div id="grid-mockups-dark" class="space-y-4"></div>
+      </div>
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-medium nv-muted">Homeliving</h3>
+        <div id="grid-mockups-homeliving" class="space-y-4"></div>
+      </div>
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-medium nv-muted">Ocean</h3>
+        <div id="grid-mockups-ocean" class="space-y-4"></div>
+      </div>
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-medium nv-muted">Playful</h3>
+        <div id="grid-mockups-playful" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- STILL PROJECT: UNCATEGORIZED ILLUSTRATIONS -->
+    <section id="set-uncategorized" class="border-t nv-border pt-14 space-y-6">
+      <div class="border-b nv-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-medium tracking-tight">Illustrations</h2>
+      </div>
+      <div id="grid-uncategorized" class="space-y-6"></div>
     </section>
 
     <!-- SET 03: EARLY ANIMATION WORKS -->
@@ -170,6 +210,12 @@
     const PATH_ORBITPAY = "videos/MIXAR PORTFOLIO/Orbitpay Project";
     const PATH_YESWEHACK = "videos/MIXAR PORTFOLIO/YesWeHack Illustrations Project";
     const PATH_FINANCE = "videos/MIXAR PORTFOLIO/Finance Illustrations Project";
+    const PATH_DEVICES = "videos/MIXAR PORTFOLIO/Device Renders";
+    const PATH_MOCKUPS_DARK = "videos/MIXAR PORTFOLIO/Mockups/Dark";
+    const PATH_MOCKUPS_HOMELIVING = "videos/MIXAR PORTFOLIO/Mockups/Homeliving";
+    const PATH_MOCKUPS_OCEAN = "videos/MIXAR PORTFOLIO/Mockups/Ocean";
+    const PATH_MOCKUPS_PLAYFUL = "videos/MIXAR PORTFOLIO/Mockups/Playful";
+    const PATH_UNCATEGORIZED = "videos/MIXAR PORTFOLIO/Uncategorized Illustrations";
 
     const FEATURED_HERO = {
       folder: PATH_ROOT,
@@ -280,6 +326,68 @@
           { title: "Finance Illustration 2", file: "Finance Illustration 2.png", type: "image" },
           { title: "Finance Illustration 3", file: "Finance Illustration 3.png", type: "image" },
           { title: "Finance Illustration 4", file: "Finance Illustration 4.png", type: "image" }
+        ]
+      },
+      blueStills: {
+        folder: PATH_BLUE,
+        items: [
+          { title: "Blue Isometric Render 1", file: "Blue Isometric Render 1.png", type: "image" },
+          { title: "Blue Isometric Render 2", file: "Blue Isometric Render 2.png", type: "image" },
+          { title: "Blue Isometric Render 3", file: "Blue Isometric Render 3.png", type: "image" },
+          { title: "Blue Isometric Render 4", file: "Blue Isometric Render 4.png", type: "image" }
+        ]
+      },
+      devices: {
+        folder: PATH_DEVICES,
+        hero: { title: "Device 1 — Drone", file: "Device 1 Hero - Drone.png", type: "image" },
+        items: [
+          { title: "Device 2 — Robot", file: "Device 2 - Robot.png", type: "image" },
+          { title: "Device 3 — AKUTO Keyboard", file: "Device 3 - AKUTO Keyboard.jpeg", type: "image" },
+          { title: "Device 4 — Biometric Machine", file: "Device 4 - Biometric Machine.png", type: "image" }
+        ]
+      },
+      mockupsDark: {
+        folder: PATH_MOCKUPS_DARK,
+        items: Array.from({ length: 12 }, (_, i) => ({
+          title: `Dark Mockup ${i + 1}`,
+          file: `Mockup_Pattern & Repetition ${i + 1}.png`,
+          type: "image"
+        }))
+      },
+      mockupsHomeliving: {
+        folder: PATH_MOCKUPS_HOMELIVING,
+        items: Array.from({ length: 12 }, (_, i) => ({
+          title: `Homeliving Mockup ${i + 1}`,
+          file: `Mockup Home Living Colored ${i + 1}.png`,
+          type: "image"
+        }))
+      },
+      mockupsOcean: {
+        folder: PATH_MOCKUPS_OCEAN,
+        items: Array.from({ length: 12 }, (_, i) => ({
+          title: `Ocean Mockup ${i + 1}`,
+          file: `Mockup Ocean Colored ${i + 1}.png`,
+          type: "image"
+        }))
+      },
+      mockupsPlayful: {
+        folder: PATH_MOCKUPS_PLAYFUL,
+        items: Array.from({ length: 12 }, (_, i) => ({
+          title: `Playful Mockup ${i + 1}`,
+          file: `Mockup Playful Colored ${i + 1}.png`,
+          type: "image"
+        }))
+      },
+      uncategorized: {
+        folder: PATH_UNCATEGORIZED,
+        items: [
+          { title: "Ecoplant", file: "Ecoplant.png", type: "image" },
+          { title: "Illustration 1", file: "Illustration 1.png", type: "image" },
+          { title: "Illustration 2", file: "Illustration 2.png", type: "image" },
+          { title: "Illustration 3", file: "Illustration 3.png", type: "image" },
+          { title: "Slimbody Blue", file: "Slimbody Blue.png", type: "image" },
+          { title: "Slimbody White", file: "Slimbody White.png", type: "image" },
+          { title: "Study / Concept Render", file: "WhatsApp Image Aug 22 2025.jpeg", type: "image" }
         ]
       },
       archive: {
@@ -702,6 +810,13 @@
     renderCollection("grid-winclex", COLLECTIONS.winclex);
     renderStillProject("grid-yeswehack", COLLECTIONS.yeswehack, "sm:grid-cols-2 lg:grid-cols-4");
     renderStillProject("grid-finance", COLLECTIONS.finance, "sm:grid-cols-2");
+    renderStillProject("grid-blue-stills", COLLECTIONS.blueStills, "sm:grid-cols-2 lg:grid-cols-4");
+    renderStillProject("grid-devices", COLLECTIONS.devices, "sm:grid-cols-3");
+    renderStillProject("grid-mockups-dark", COLLECTIONS.mockupsDark, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4");
+    renderStillProject("grid-mockups-homeliving", COLLECTIONS.mockupsHomeliving, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4");
+    renderStillProject("grid-mockups-ocean", COLLECTIONS.mockupsOcean, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4");
+    renderStillProject("grid-mockups-playful", COLLECTIONS.mockupsPlayful, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4");
+    renderStillProject("grid-uncategorized", COLLECTIONS.uncategorized, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4");
     renderCollection("grid-archive", COLLECTIONS.archive);
     renderStills();
     initVideos();
