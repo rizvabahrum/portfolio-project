@@ -411,7 +411,7 @@
       return fullPath.split("/").map(part => encodeURIComponent(part)).join("/");
     }
 
-    function videoSlot(folder, file, title, fitClass = "object-cover") {
+    function videoSlot(folder, file, title, fitClass = "object-cover", autoAspect = false) {
       const encoded = encodeRepoPath(folder, file);
       const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
       const relUrl = `./${encoded}`;
@@ -423,6 +423,7 @@
             data-src-primary="${escapeHtml(lfsUrl)}"
             data-src-secondary="${escapeHtml(relUrl)}"
             data-src-tertiary="${escapeHtml(rawUrl)}"
+            ${autoAspect ? 'data-auto-aspect="1"' : ''}
             class="lazy-video block h-full w-full ${fitClass}"
             muted
             loop
@@ -477,8 +478,8 @@
       if (!container) return;
       container.innerHTML = `
         <div class="mx-auto max-w-5xl space-y-2.5">
-          <div class="overflow-hidden rounded-2xl border nv-border nv-surface w-full aspect-[16/9]">
-            ${videoSlot(FEATURED_HERO.folder, FEATURED_HERO.file, FEATURED_HERO.title, "object-contain")}
+          <div class="video-box overflow-hidden rounded-2xl border nv-border nv-surface w-full aspect-[16/9]">
+            ${videoSlot(FEATURED_HERO.folder, FEATURED_HERO.file, FEATURED_HERO.title, "object-contain object-center", true)}
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="font-medium">${escapeHtml(FEATURED_HERO.title)}</span>
@@ -504,11 +505,11 @@
       `;
     }
 
-    function mediaSlot(folder, item, fitClass) {
+    function mediaSlot(folder, item, fitClass, autoAspect = false) {
       const isImage = item.type === "image" || /\.(png|jpe?g|webp|gif)$/i.test(item.file || "");
       return isImage
         ? imageSlot(item.folder || folder, item.file, item.title, fitClass)
-        : videoSlot(item.folder || folder, item.file, item.title, fitClass);
+        : videoSlot(item.folder || folder, item.file, item.title, fitClass, autoAspect);
     }
 
     function renderCollection(containerId, data) {
@@ -522,8 +523,8 @@
       if (isOrbitpay) {
         const heroHtml = data.hero ? `
           <div class="space-y-2 max-w-4xl mx-auto">
-            <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full aspect-[16/9] flex items-center justify-center">
-              ${mediaSlot(data.folder, data.hero, "object-contain object-center")}
+            <div class="video-box overflow-hidden rounded-xl border nv-border nv-surface w-full aspect-[16/9] flex items-center justify-center">
+              ${mediaSlot(data.folder, data.hero, "object-contain object-center", true)}
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="font-medium">${escapeHtml(data.hero.title)}</span>
@@ -548,8 +549,8 @@
                        class="block w-full h-auto mx-auto transition-transform duration-300 hover:scale-[1.02]"
                      />
                    </div>`
-                : `<div class="overflow-hidden rounded-lg border nv-border nv-surface aspect-[16/9] flex items-center justify-center">
-                     ${videoSlot(item.folder || data.folder, item.file, item.title, "object-contain object-center")}
+                : `<div class="video-box overflow-hidden rounded-lg border nv-border nv-surface aspect-[16/9] flex items-center justify-center">
+                     ${videoSlot(item.folder || data.folder, item.file, item.title, "object-contain object-center", true)}
                    </div>`;
               return `
                 <div class="break-inside-avoid space-y-1.5">
@@ -567,13 +568,14 @@
         return;
       }
 
-      const aspectClass = (isWinclex || isArchive) ? "aspect-[16/9]" : "aspect-[4/3]";
-      const fitClass = isArchive ? "object-contain object-center" : "object-cover object-center";
+      const autoAspect = isWinclex || isArchive;
+      const aspectClass = isWinclex ? "aspect-[4/3]" : (isArchive ? "aspect-[16/9]" : "aspect-[4/3]");
+      const fitClass = autoAspect ? "object-contain object-center" : "object-cover object-center";
 
       const heroHtml = data.hero ? `
         <div class="space-y-2 max-w-4xl mx-auto">
-          <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full ${aspectClass} flex items-center justify-center">
-            ${mediaSlot(data.folder, data.hero, fitClass)}
+          <div class="video-box overflow-hidden rounded-xl border nv-border nv-surface w-full ${aspectClass} flex items-center justify-center">
+            ${mediaSlot(data.folder, data.hero, fitClass, autoAspect)}
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="font-medium">${escapeHtml(data.hero.title)}</span>
@@ -582,11 +584,11 @@
       ` : "";
 
       const smallGridHtml = `
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-start">
           ${data.items.map(item => `
             <div class="space-y-1.5">
-              <div class="overflow-hidden rounded-lg border nv-border nv-surface ${aspectClass} flex items-center justify-center">
-                ${mediaSlot(data.folder, item, fitClass)}
+              <div class="video-box overflow-hidden rounded-lg border nv-border nv-surface ${aspectClass} flex items-center justify-center">
+                ${mediaSlot(data.folder, item, fitClass, autoAspect)}
               </div>
               <div class="flex items-center justify-between text-[11px]">
                 <span class="truncate font-medium">${escapeHtml(item.title)}</span>
@@ -618,6 +620,15 @@
 
       video.addEventListener("play", () => updateBadgeState(card, video));
       video.addEventListener("pause", () => updateBadgeState(card, video));
+      video.addEventListener("loadedmetadata", () => {
+        if (video.dataset.autoAspect === "1" && video.videoWidth && video.videoHeight) {
+          const box = video.closest(".video-box");
+          if (box) {
+            box.classList.remove("aspect-[16/9]", "aspect-[4/3]");
+            box.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+          }
+        }
+      });
 
       video.addEventListener("error", () => {
         attempt += 1;
