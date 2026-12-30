@@ -380,12 +380,61 @@
       const isWinclex = containerId === "grid-winclex";
       const isArchive = containerId === "grid-archive";
       const isOrbitpay = containerId === "grid-orbitpay";
-      const aspectClass = (isWinclex || isArchive || isOrbitpay) ? "aspect-[16/9]" : "aspect-[4/3]";
-      const fitClass = (isArchive || isOrbitpay) ? "object-contain" : "object-cover";
+
+      if (isOrbitpay) {
+        const heroHtml = data.hero ? `
+          <div class="space-y-2 max-w-4xl mx-auto">
+            <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full aspect-[16/9] flex items-center justify-center">
+              ${mediaSlot(data.folder, data.hero, "object-contain object-center")}
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${escapeHtml(data.hero.title)}</span>
+            </div>
+          </div>
+        ` : "";
+
+        const itemsHtml = `
+          <div class="columns-1 gap-4 sm:columns-2 lg:columns-3 space-y-4">
+            ${data.items.map(item => {
+              const isImg = item.type === "image" || /\.(png|jpe?g|webp|gif)$/i.test(item.file || "");
+              const encoded = encodeRepoPath(item.folder || data.folder, item.file);
+              const relUrl = `./${encoded}`;
+              const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+              const mediaInner = isImg
+                ? `<div class="overflow-hidden rounded-lg border nv-border nv-surface cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(item.title)}')">
+                     <img
+                       src="${escapeHtml(relUrl)}"
+                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(lfsUrl)}';}"
+                       alt="${escapeHtml(item.title)}"
+                       loading="lazy"
+                       class="block w-full h-auto mx-auto transition-transform duration-300 hover:scale-[1.02]"
+                     />
+                   </div>`
+                : `<div class="overflow-hidden rounded-lg border nv-border nv-surface aspect-[16/9] flex items-center justify-center">
+                     ${videoSlot(item.folder || data.folder, item.file, item.title, "object-contain object-center")}
+                   </div>`;
+              return `
+                <div class="break-inside-avoid space-y-1.5">
+                  ${mediaInner}
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="truncate font-medium">${escapeHtml(item.title)}</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        container.innerHTML = heroHtml + itemsHtml;
+        return;
+      }
+
+      const aspectClass = (isWinclex || isArchive) ? "aspect-[16/9]" : "aspect-[4/3]";
+      const fitClass = isArchive ? "object-contain object-center" : "object-cover object-center";
 
       const heroHtml = data.hero ? `
         <div class="space-y-2 max-w-4xl mx-auto">
-          <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full ${aspectClass}">
+          <div class="overflow-hidden rounded-xl border nv-border nv-surface w-full ${aspectClass} flex items-center justify-center">
             ${mediaSlot(data.folder, data.hero, fitClass)}
           </div>
           <div class="flex items-center justify-between text-xs">
@@ -398,7 +447,7 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           ${data.items.map(item => `
             <div class="space-y-1.5">
-              <div class="overflow-hidden rounded-lg border nv-border nv-surface ${aspectClass}">
+              <div class="overflow-hidden rounded-lg border nv-border nv-surface ${aspectClass} flex items-center justify-center">
                 ${mediaSlot(data.folder, item, fitClass)}
               </div>
               <div class="flex items-center justify-between text-[11px]">
