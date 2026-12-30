@@ -275,7 +275,7 @@
 
     function videoSlot(folder, file, title, fitClass = "object-cover") {
       const encoded = encodeRepoPath(folder, file);
-      const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+      const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
       const relUrl = `./${encoded}`;
       const rawUrl = `https://github.com/rizvabahrum/portfolio-project/raw/main/${encoded}`;
 
@@ -352,7 +352,7 @@
     function imageSlot(folder, file, title, fitClass = "object-contain") {
       const encoded = encodeRepoPath(folder, file);
       const relUrl = `./${encoded}`;
-      const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+      const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
       return `
         <div class="relative h-full w-full overflow-hidden cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(title)}')">
           <img
@@ -399,7 +399,7 @@
               const isImg = item.type === "image" || /\.(png|jpe?g|webp|gif)$/i.test(item.file || "");
               const encoded = encodeRepoPath(item.folder || data.folder, item.file);
               const relUrl = `./${encoded}`;
-              const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}`;
+              const lfsUrl = `https://media.githubusercontent.com/media/rizvabahrum/portfolio-project/main/${encoded}?v=2`;
               const mediaInner = isImg
                 ? `<div class="overflow-hidden rounded-lg border nv-border nv-surface cursor-zoom-in" onclick="openLightbox('${escapeHtml(relUrl)}', '${escapeHtml(lfsUrl)}', '${escapeHtml(item.title)}')">
                      <img
