@@ -103,11 +103,21 @@
     </section>
 
     <!-- SET 02: WINCLEX -->
-    <section id="set-winclex" class="border-t nv-border pt-14 space-y-6">
+    <section id="set-winclex" class="border-t nv-border pt-14 space-y-10">
       <div class="border-b nv-border pb-3">
         <h2 class="text-xl sm:text-2xl font-medium tracking-tight">WINCLEX — Company Animations</h2>
       </div>
       <div id="grid-winclex" class="space-y-4"></div>
+
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-medium nv-muted">Characters</h3>
+        <div id="grid-winclex-characters" class="space-y-4"></div>
+      </div>
+
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-medium nv-muted">Vehicles</h3>
+        <div id="grid-winclex-cars" class="space-y-4"></div>
+      </div>
     </section>
 
     <!-- STILL PROJECT: YESWEHACK ILLUSTRATIONS -->
@@ -300,6 +310,25 @@
           { title: "Orbitpay 5", file: "Orbitpay 5.png", type: "image" },
           { title: "Orbitpay 6", file: "Orbitpay 6.png", type: "image" },
           { title: "Orbitpay 7", file: "Orbitpay 7.png", type: "image" }
+        ]
+      },
+      winclexCharacters: {
+        folder: PATH_WINCLEX,
+        hero: { title: "Character Hero Pose", file: "Character Hero Pose.png", type: "image" },
+        items: [
+          { title: "Character Pose 1", file: "Character Pose 1.png", type: "image" },
+          { title: "Character Pose 2", file: "Character Pose 2.png", type: "image" },
+          { title: "Character Pose 3", file: "Character Pose 3.png", type: "image" },
+          { title: "Character Pose 4", file: "Character Pose 4.png", type: "image" },
+          { title: "Character Pose 5", file: "Character Pose 5.png", type: "image" }
+        ]
+      },
+      winclexCars: {
+        folder: PATH_WINCLEX,
+        items: [
+          { title: "Car 1", file: "CAR 1.png", type: "image" },
+          { title: "Car 2", file: "CAR 2.png", type: "image" },
+          { title: "Car 3", file: "CAR 3.png", type: "image" }
         ]
       },
       yeswehack: {
@@ -812,6 +841,8 @@
     }
 
     renderCollection("grid-winclex", COLLECTIONS.winclex);
+    renderStillProject("grid-winclex-characters", COLLECTIONS.winclexCharacters, "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5");
+    renderStillProject("grid-winclex-cars", COLLECTIONS.winclexCars, "sm:grid-cols-3");
     renderStillProject("grid-yeswehack", COLLECTIONS.yeswehack, "sm:grid-cols-2 lg:grid-cols-4");
     renderStillProject("grid-finance", COLLECTIONS.finance, "sm:grid-cols-2");
     renderStillProject("grid-blue-stills", COLLECTIONS.blueStills, "sm:grid-cols-2 lg:grid-cols-4");
